@@ -3,8 +3,6 @@
 Musterprojekt zur Erstellung einer Abschlussarbeit mit LaTeX über VS Code.  
 Die Vorlage orientiert sich an den Formalien der **HSWT (Stand 2026)**.
 
-> Diese Vorlage soll lediglich den Einstieg erleichtern und zeigen, dass es mit etwas Geduld machbar ist.
-
 ---
 
 ## Schnellstart
