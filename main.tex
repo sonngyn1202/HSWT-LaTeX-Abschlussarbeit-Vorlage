@@ -166,17 +166,21 @@
 }
 
 % ============================================================
-%  TIPP: EINZELNE KAPITEL KOMPILIEREN (spart Zeit bei langen Arbeiten)
-%  \includeonly{Dateiname} in der PRAAMBEL einfuegen – LaTeX verarbeitet
-%  dann nur dieses Kapitel, behaelt aber alle Seitenzahlen und Referenzen.
+%  TIPP: EINZELNE KAPITEL KOMPILIEREN (spart Zeit & Rechenleistung)
+%  Man muss beim Schreiben nicht jedes Mal das gesamte Dokument kompilieren.
+%  Gerade auf weniger leistungsfaehigen Rechnern oder bei langen Arbeiten
+%  laesst sich mit \includeonly{Dateiname} in der PRAEAMBEL gezielt ein
+%  einzelnes Kapitel uebersetzen – Seitenzahlen und Querverweise bleiben
+%  dabei erhalten (Voraussetzung: vorher einmal vollstaendig kompilieren).
 %
-%  Beispiel: nur die Einleitung kompilieren:
+%  Beispiel – nur die Einleitung kompilieren:
 %  \includeonly{01_Einleitung}
 %
-%  Mehrere Kapitel:
+%  Mehrere Kapitel kompilieren:
 %  \includeonly{01_Einleitung,02_Kapitel}
 %
-%  Zum Deaktivieren einfach die Zeile auskommentieren.
+%  Zum Deaktivieren (spaetestens vor der finalen Abgabe) einfach wieder
+%  ein % an den Zeilenanfang setzen.
 % ============================================================
 %\includeonly{01_Einleitung}
 

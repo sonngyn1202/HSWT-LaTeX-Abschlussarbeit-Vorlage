@@ -27,6 +27,7 @@ Beim Bauen des PDFs führt die Erweiterung \textit{LaTeX Workshop} automatisch m
 Nur durch diese Mehrfachdurchläufe werden Seitenzahlen, Querverweise und Literaturzitate korrekt aufgelöst.
 Dabei legt LaTeX im Projektordner Hilfsdateien an (z.\,B. \texttt{.aux}, \texttt{.log}, \texttt{.toc}, \texttt{.bbl}).
 Diese Dateien werden von LaTeX intern benötigt und sollten nicht manuell bearbeitet werden.
+Man muss beim Schreiben übrigens nicht jedes Mal das gesamte Dokument neu kompilieren: Besonders auf weniger leistungsfähigen Rechnern oder bei langen Arbeiten lassen sich mit \texttt{\textbackslash includeonly} gezielt einzelne Kapitel übersetzen (siehe Abschnitt~\ref{sec:includeonly}).
 
 % ============================================================
 \section{Voraussetzungen}
@@ -522,15 +523,19 @@ Das Deckblatt ist in \texttt{0\_Deckblatt.tex} als eigene \texttt{titlepage}-Umg
 In \texttt{0\_Deckblatt.tex} müssen lediglich die mit \texttt{XXX} bzw. \texttt{Dein ...} markierten Felder angepasst werden (Fakultät, Art der Arbeit, Titel, optionaler Untertitel, Name, Studiengang, Matrikelnummer, Erst-/Zweitprüfer und Abgabedatum).
 
 % ============================================================
-\section{Zusammenfassung, Abstract und \texttt{\textbackslash includeonly}}
+\section{Zusammenfassung, Abstract und einzelnes Kompilieren}
 \label{sec:zusammenfassung}
 % ============================================================
 
 Die deutsche Kurzfassung gehört in \texttt{Zusammenfassung.tex} und wird in \texttt{main.tex} über \texttt{\textbackslash include\{Zusammenfassung\}} eingebunden.
 Falls zusätzlich ein englischer \textit{Abstract} verlangt wird, kann eine Datei \texttt{Abstract.tex} angelegt und direkt darunter eingebunden werden.
 
-Bei umfangreichen Arbeiten lässt sich die Kompilierzeit mit \texttt{\textbackslash includeonly} deutlich verkürzen.
-Der Befehl gehört in die \textbf{Präambel} von \texttt{main.tex} (vor \texttt{\textbackslash begin\{document\}}):
+\subsection{Einzelne Kapitel kompilieren (\texttt{\textbackslash includeonly})}
+\label{sec:includeonly}
+
+Beim Schreiben muss nicht jedes Mal das gesamte Dokument neu kompiliert werden.
+Gerade auf \textbf{weniger leistungsfähigen Rechnern} sowie bei umfangreichen Arbeiten mit vielen Abbildungen oder TikZ-Grafiken lässt sich die Kompilierzeit mit \texttt{\textbackslash includeonly} deutlich verkürzen (was zugleich hilft, das 10-Sekunden-Limit im kostenlosen Overleaf-Tarif zu vermeiden).
+Der Befehl steht bereits auskommentiert in der \textbf{Präambel} von \texttt{main.tex} (vor \texttt{\textbackslash begin\{document\}}):
 
 \par\medskip\noindent\begin{minipage}{\textwidth}\vspace{3pt}
 \begin{lstlisting}[language=tex]
@@ -542,8 +547,13 @@ Der Befehl gehört in die \textbf{Präambel} von \texttt{main.tex} (vor \texttt{
 \end{lstlisting}
 \end{minipage}\par\medskip
 
-Dabei werden nur die genannten Kapitel neu übersetzt – Seitenzahlen, Inhaltsverzeichnis und Querverweise zu anderen Kapiteln bleiben trotzdem korrekt erhalten.
-Vor der finalen Abgabe sollte \texttt{\textbackslash includeonly} wieder auskommentiert werden, damit wieder das vollständige PDF entsteht.
+\textbf{So funktioniert es:}
+\begin{enumerate}
+    \item Das gesamte Dokument einmal vollständig kompilieren, damit LaTeX die Hilfsdateien (\texttt{.aux}) für alle Kapitel anlegt.
+    \item In \texttt{main.tex} das Prozentzeichen vor \texttt{\%\textbackslash includeonly\{...\}} entfernen und das bzw. die gewünschten Kapitel (ohne \texttt{.tex}-Endung) eintragen.
+    \item Bei jedem weiteren Kompilieren werden nur noch die angegebenen Kapitel neu übersetzt – Seitenzahlen, Inhaltsverzeichnis und Querverweise zu anderen Kapiteln bleiben trotzdem korrekt erhalten.
+    \item Vor der finalen Abgabe (oder wenn andere Kapitel wieder mit ausgegeben werden sollen) die Zeile einfach wieder mit \texttt{\%} auskommentieren.
+\end{enumerate}
 
 % ============================================================
 \section{Formalien: Eigenständigkeitserklärung}

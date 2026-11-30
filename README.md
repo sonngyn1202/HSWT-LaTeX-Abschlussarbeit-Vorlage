@@ -33,7 +33,7 @@ Die Vorlage orientiert sich an den Formalien der **HSWT (Stand 2026)**.
 
 ## Was wird in der Anleitung erklärt?
 
-- Schnellstart & Kompilierungsablauf
+- Schnellstart, Kompilierungsablauf & einzelne Kapitel kompilieren (`\includeonly`)
 - Voraussetzungen (lokal & Overleaf inkl. Limitationen)
 - Projektstruktur & Ordneraufbau
 - Präambel & Pakete
